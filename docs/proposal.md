@@ -10,6 +10,8 @@
 
 **Data.** 655,448 NBA regular-season shots from 2022-23 to 2024-25. The main test uses the roughly 360,000 shots from 10 to 35 feet, since projectile motion does not describe layups and dunks well.
 
+**Early findings.** Field goal percentage falls from 76% at the rim to 45% at 4 feet, then stays around 40-45% out to 20 feet. The same pattern holds within the 159 players who took at least 50 shots in each range, so it is not only better shooters taking longer shots. A logistic regression on distance alone misses by up to 14 points near the rim but by only 1 to 3 points from 25 to 30 feet. This supports limiting the main test to longer shots, but it also shows that distance alone leaves a lot unexplained.
+
 **Method.** Train on 2022-23 and 2023-24, and test on 2024-25. Compare four models at 300, 1,000, 5,000 and 50,000 training shots, repeating each with many random samples:
 
 1. Baseline: predict the average field goal percentage every time
@@ -19,4 +21,4 @@
 
 **Measuring success.** The main measures are log loss and Brier score, which judge the predicted probabilities. Physics helps if model 4 beats both models 2 and 3 at small sizes by more than the variation between random samples. If it does not, that is also a result.
 
-**Main limitation.** The data has no measured release angle or speed, so the physics features are calculated from location. They add structure, not new information. The NBA average also stays near 40-45% from 4 to 20 feet, which suggests that defense and shot selection matter as well as distance.
+**Main limitations.** The data has no measured release angle or speed, so the physics features are calculated from location. They add structure, not new information. There is also no defender distance, and the flat stretch from 4 to 20 feet suggests that defense and shot selection matter as well as distance. Finally, the test season differs a little from the training seasons: overall FG% fell from 47.4% to 46.7%, mostly because players took more long shots.
