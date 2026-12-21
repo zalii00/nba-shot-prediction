@@ -26,4 +26,4 @@ Add an entry each session: what you did, what you found, what confused you, and 
 **Next**
 - Tuesday: clean the data, make a court shot chart, skim three papers
 
-**Hours:** 
+**Hours:** 4
