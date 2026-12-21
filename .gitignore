@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+# Raw data stays out of git; docs/data_dictionary.md says where to get it.
+data/raw/*
+!data/raw/.gitkeep
