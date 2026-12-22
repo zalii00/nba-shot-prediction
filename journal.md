@@ -27,3 +27,37 @@ Add an entry each session: what you did, what you found, what confused you, and 
 - Tuesday: clean the data, make a court shot chart, skim three papers
 
 **Hours:** 4
+
+## Tuesday, December 22, 2026
+
+**Done (with help from Claude)**
+- Made three cleaning decisions in notebook 02: left heaves (40+ ft) and buzzer shots (last 2 seconds) out of the models, kept overtime shots, kept duplicate tip-ins
+- Saved the clean data: 643,791 shots used in models
+- Drew the court and made the shot chart: where shots come from, and points per shot by spot
+- Checked whether court location matters beyond distance: by zone, it changes FG% by less than 1 point
+
+**My observations**
+- Players avoid long 2s just inside the 3-point line: a shot there is almost as hard as a 3 but worth one point less. Mid-range shots go in 42.15% of the time for 0.84 points per shot, while above-the-break 3s go in 35.94% of the time for 1.08. A long 2 would need to go in about 54% of the time to match that, so players step back behind the line or drive.
+- FG% does not fall steadily with distance. Accuracy falls about 22 points within the first several feet, then only about 8 more out to the 3-point line. Distance alone probably separates rim shots from everything else, but does much less among jump shots. Shot type, defender distance and shooter skill likely matter there.
+
+**Papers (notes drafted with help from Claude)**
+
+- Using in-game shot trajectories to better understand defensive impact in the NBA (Daly-Grafstein & Bornn, 2019)
+  - Data: About 50,000 three-pointers from 2014-15, with SportVU cameras tracking the ball and players 25 times a second. I don't have anything like it: my data has shot location, but no ball path or defender distance.
+  - Finding: Tightly contested threes miss more because they land shorter and scatter more, and scoring defenders by shot-make probability is steadier than using opponent 3P%.
+  - Connection: Defense changes the ball's path, and my calculated features can't see that. Two shots from the same spot get the same physics values, open or contested.
+
+- Rao-Blackwellizing field goal percentage (Daly-Grafstein & Bornn, 2019)
+  - Data: SportVU tracking again, with 47,631 threes from 2014-15 and 49,876 from 2015-16. I have the makes, misses and locations, but not the entry angle, depth or left-right accuracy.
+  - Finding: Averaging each shot's make probability, based on its path, predicts a player's future 3P% better than raw 3P%, with the biggest gains in small samples.
+  - Connection: The gain comes from measured paths, so it doesn't show that calculated features will work. Mine could still help with little training data by giving the model a useful shape, which is what I'm testing.
+
+**Questions I have**
+- Their model uses the ball's path after release. Is that really predicting a shot, or measuring one that has already happened?
+- The Rao-Blackwellizing paper compares its 79.6% accuracy with 61% from shot location and defender distance. If that's for threes, guessing "miss" every time would get about 65%, so is accuracy the wrong measure?
+- If my physics features are calculated from distance, can they beat a logistic regression that also has distance squared?
+
+**Next**
+- Wednesday: start the models. First a baseline that always predicts the average FG%, then logistic regression on distance and angle. Compare log loss and Brier score.
+
+**Hours:** 2
