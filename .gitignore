@@ -5,3 +5,5 @@ __pycache__/
 # Raw data stays out of git; docs/data_dictionary.md says where to get it.
 data/raw/*
 !data/raw/.gitkeep
+# Clean data is rebuilt by notebook 02
+data/clean/

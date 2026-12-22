@@ -36,10 +36,20 @@
 | `dist_ft` | Exact distance from the hoop's center, in feet |
 | `angle_deg` | 0 is straight on, 90 is level with the hoop, over 90 is behind it |
 
+## Columns added by notebook 02 (in `data/clean/shots.parquet`)
+
+| Column | Meaning |
+|---|---|
+| `secs_left` | Seconds left in the period |
+| `heave` | True for shots from 40 feet or more |
+| `buzzer` | True for shots with 2 seconds or less left in the period |
+| `overtime` | True for shots in overtime |
+| `in_model` | True unless the shot is a heave or a buzzer shot. Models use only these rows. |
+
 ## Quirks
 
 - **Position is missing for 2024-25.** The two older files have `POSITION` and `POSITION_GROUP`, with some blanks. The loader drops both.
-- **There are a few exact duplicate rows.** All are missed tip-ins, which can happen twice in one second, so they are kept.
+- **There are a few exact duplicate rows.** All 37 extra copies are missed tip-ins or putbacks, which can happen twice in one second, so they are kept.
 - **Very long shots are mostly heaves.** Shots from 40 feet or more go in about 3% of the time (1,617 attempts).
 
 ## What the data does not have

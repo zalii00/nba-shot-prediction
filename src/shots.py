@@ -5,7 +5,9 @@ import zipfile
 import numpy as np
 import pandas as pd
 
-RAW = Path(__file__).resolve().parents[1] / "data" / "raw"
+ROOT = Path(__file__).resolve().parents[1]
+RAW = ROOT / "data" / "raw"
+CLEAN = ROOT / "data" / "clean" / "shots.parquet"
 SEASONS = (2023, 2024, 2025)
 
 # Court coordinates are in feet. The hoop's center is at x = 0, y = 5.25.
@@ -40,6 +42,13 @@ def load_shots(seasons=SEASONS):
     df["angle_deg"] = np.degrees(np.arctan2(dx.abs(), dy))
     df["made"] = df["SHOT_MADE"].astype(int)
     return df
+
+
+def load_clean():
+    """Load the cleaned table that notebooks/02_clean_and_shot_chart.ipynb saves."""
+    if not CLEAN.exists():
+        raise FileNotFoundError("Run notebooks/02_clean_and_shot_chart.ipynb first to create the clean data.")
+    return pd.read_parquet(CLEAN)
 
 
 if __name__ == "__main__":
