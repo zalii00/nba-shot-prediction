@@ -61,3 +61,27 @@ Add an entry each session: what you did, what you found, what confused you, and 
 - Wednesday: start the models. First a baseline that always predicts the average FG%, then logistic regression on distance and angle. Compare log loss and Brier score.
 
 **Hours:** 2
+
+## Wednesday, December 23, 2026: Baseline models
+
+**What I did**
+- Split 643,791 shots by season: trained on 2022-23 and 2023-24 (428,192 shots), tested on 2024-25 (215,599).
+- Set two baselines, then fit three logistic regressions: distance, distance + angle, and distance + distance squared.
+- Checked the calibration of the distance and distance squared models.
+
+**What I found**
+- Distance squared scored best, with a log loss of 0.6609, against 0.6653 for distance alone and 0.6916 for guessing the average.
+- Adding angle barely helped (0.6652).
+- Distance squared was also better calibrated, with an average gap of 3.7 points vs. 5.4.
+- Both models guess too low at the rim and too high from about 3 to 6 feet.
+- On shots from 32+ feet, distance squared bends back up: it predicts 48%, but only 31% go in.
+
+**Theory, in my own words**
+- Sigmoid: It squeezes any score into a number between 0 and 1, so big positive scores land near 1, big negative scores land near 0, and a score of 0 is 50%.
+- Coefficient: Each extra foot lowers the log-odds by 0.0449, which cuts the odds of a make by about 4.4%, or about 36% over 10 feet.
+- Log loss vs. Brier vs. accuracy: Accuracy only checks which side of 50% a guess falls on, so my two baselines tied at 52.9%, while log loss (0.69 vs. 16.97) and Brier (0.25 vs. 0.47) punished the one that was 100% sure of a miss every time.
+
+**Next**
+- Test whether a physics feature that only gets harder with distance beats distance squared on long shots.
+
+**Hours:** 4
