@@ -85,3 +85,23 @@ Add an entry each session: what you did, what you found, what confused you, and 
 - Test whether a physics feature that only gets harder with distance beats distance squared on long shots.
 
 **Hours:** 4
+
+## Thursday, December 24, 2026: Gradient boosting and calibration by distance
+
+**What I did**
+- Fit gradient boosting on distance, and on distance + angle.
+- Compared real and predicted FG% at every foot from 0 to 35 for distance, distance squared and boosting.
+- Tried a version of boosting that can only go down with distance, and checked where it loses accuracy.
+- Claude wrote the code and first-draft answers for the last two.
+
+**What I found**
+- Boosting on distance alone is the best so far: 0.6516 log loss, against 0.6609 for distance squared. Angle barely helped again (0.6514).
+- Boosting follows the drop near the rim, staying within 2 points of real FG% at every foot from 0 to 10.
+- On long shots it goes flat at 29.9% from 31 feet, close to the 29% that go in. Distance squared climbs to 52% at 35 feet.
+- Forcing boosting to only go down cost a little (0.6536). Nearly all of it comes from inside the first foot: shots logged at exactly 0 feet go in 63% of the time, but shots just past 0 go in 87%.
+
+**Next**
+- Consider an "at the hoop" flag (from location only) for tip-ins and putbacks, for both boosting and the physics model.
+- Test whether a physics feature that only gets harder with distance beats distance squared on long shots.
+
+**Hours:** 4 to 5
