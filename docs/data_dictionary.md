@@ -46,6 +46,19 @@
 | `overtime` | True for shots in overtime |
 | `in_model` | True unless the shot is a heave or a buzzer shot. Models use only these rows. |
 
+## Physics columns (added by `src/physics.py`, used in notebook 04)
+
+Calculated from distance for the easiest (minimum-speed) shot, released 8 ft high with no air resistance. Not measured.
+
+| Column | Meaning |
+|---|---|
+| `release_angle_deg` | Launch angle above horizontal |
+| `release_speed` | Launch speed, in m/s |
+| `entry_angle_deg` | Angle the ball comes down at the hoop |
+| `window_cm` | How far the ball's center can land from the hoop's center and still swish |
+| `speed_margin_pct` | How far the launch speed can be off, in % of the speed, and still swish |
+| `log_speed_margin` | Natural log of `speed_margin_pct`; the feature used in the pilot |
+
 ## Quirks
 
 - **Position is missing for 2024-25.** The two older files have `POSITION` and `POSITION_GROUP`, with some blanks. The loader drops both.
