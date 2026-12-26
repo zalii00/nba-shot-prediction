@@ -1,13 +1,13 @@
 # Does physics help predict NBA shots when data is scarce?
 
-*Draft proposal, updated December 24, 2026. Ziyad*
+*Draft proposal, updated December 26, 2026. Ziyad [LAST NAME], [SCHOOL], [GRADE]*
 
 
 **Question.** Do features based on projectile motion improve predictions of whether an NBA shot goes in, and does the benefit depend on how much training data the model has?
 
-**Why it matters.** The best NBA shot models use ball-tracking or player-pose data that the public can't get. Public data gives only where and when a shot was taken. Physics could give a model knowledge that a small dataset can't teach it, which would matter most where data is scarce: a rookie, a player with few attempts from a spot, or a league with little data. My model uses only information known before the shot, not the ball's flight after release.
+**Why it matters.** The best NBA shot models use ball-tracking or player-pose data that the public can't get. Public data gives only where and when a shot was taken. Physics could give a model knowledge that a small dataset can't teach it, which would matter most where data is scarce: a rookie, a player with few attempts from a spot, or a league with little data. My model uses only information known before the shot, not the ball's flight after release. I've played basketball since I was young and want to study data science, and this project is where the two meet.
 
-**Hypothesis.** With a few hundred training shots, physics features will beat models that have to learn the shape of the data themselves. With tens of thousands of shots, the benefit will disappear.
+**Hypothesis.** I started by testing whether physics features beat models that learn the shape of the data themselves when training data is scarce. The pilot supports that only against flexible models, and any simple, always-decreasing curve does as well. My revised hypothesis: **physics features that add information beyond distance will beat the strongest simple baselines when training data is scarce**, and the benefit will shrink as data grows.
 
 **Data.** 655,448 NBA regular-season shots from 2022-23 to 2024-25 (NBA.com data collected by Dom Samangy). The models use 643,791 of them: heaves from 40+ feet and shots in the last 2 seconds of a period are left out, because the clock forces them. Train on 2022-23 and 2023-24, test on 2024-25.
 
@@ -43,12 +43,15 @@ What I learned:
 
 ## Next steps
 
-Physics can only help if it brings information distance doesn't. I plan to test:
+Physics can only help if it brings information distance doesn't.
+
+**Main next step: a physics model of the shooter, not the shot.** Estimate each player's typical error in launch speed and angle from their makes and misses. Individual players are where data is truly scarce: a rookie, or a player with few attempts from a spot.
+
+**Also planned:**
 
 1. **Physics that depends on more than distance:** the backboard (bank shots from the wings, none from the corners), release height from the shooter's height, and an "at the hoop" flag for tip-ins.
-2. **A physics model of the shooter, not the shot:** estimate each player's typical error in launch speed and angle from their makes and misses, since individual players are where data is truly scarce.
-3. **Fairer baselines:** regularized logistic regression for small samples, log distance (which ties physics now), and boosting forced to only go down, which any physics model has to beat.
-4. **Sensitivity checks:** release heights of 7 and 9 feet, and higher arcs than the minimum-speed one.
+2. **Fairer baselines:** regularized logistic regression, log distance (which ties physics now) and boosting forced to only go down. In a first check, regularized logistic regression scored slightly better than the average at 100 shots (0.6690 vs. 0.6698), but its penalty was chosen on the test season, so it needs a fairer check with error bars.
+3. **Sensitivity checks:** higher arcs than the minimum-speed one. Release heights of 7 and 9 feet are already checked and don't change the pilot result.
 
 ## Measuring success
 

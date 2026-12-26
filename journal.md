@@ -105,3 +105,25 @@ Add an entry each session: what you did, what you found, what confused you, and 
 - Test whether a physics feature that only gets harder with distance beats distance squared on long shots.
 
 **Hours:** 4 to 5
+
+## Saturday, December 26, 2026: Physics pilot and experiments
+
+**Done (with help from Claude, who wrote most of the code and first drafts)**
+- Thursday night: built the first physics feature (speed margin for the easiest arc from each distance) and ran a small-sample pilot from 100 to 50,000 training shots, on shots from 10 to 35 feet.
+- Updated the proposal with the results, rewrote most of it in my own words, and rewrote the README for professors.
+- Today: tested regularized logistic regression with tiny samples, and release heights of 7 and 9 feet.
+
+**What I found**
+- The physics feature ties plain distance at every training size. From 10 to 35 feet it's −0.999 correlated with distance, so it adds no new information yet.
+- Flexible boosting is worse than guessing the average even at 5,000 shots, and only pulls ahead at 50,000.
+- Regularization (`C=0.01`) helps with 100 shots, but the gain is small and `C` was chosen on the test season, so it needs a fairer check.
+- Release height changes the margins near the basket but not the result.
+
+**Questions I have**
+- Can a model of each shooter's launch error estimate a player's shooting from only a few hundred shots?
+- How should I choose `C` fairly: a validation split inside the training seasons?
+
+**Next**
+- Finish the proposal (byline, check the parts Claude drafted), decide whether to make the repo public, and pick 5 to 8 professors by January 3.
+
+**Hours:** 
