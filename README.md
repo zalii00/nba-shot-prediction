@@ -1,6 +1,6 @@
 # Does physics help predict NBA shots when data is scarce?
 
-An independent research project by Ziyad, using 655,448 NBA shots from 2022-23 to 2024-25.
+An independent research project by Ziyad Ali (The Pingry School, Grade 11), using 655,448 NBA shots from 2022-23 to 2024-25.
 
 **Question:** do features based on projectile motion improve predictions of whether a shot goes in, especially when a model has only a few hundred shots to learn from?
 

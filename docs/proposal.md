@@ -1,6 +1,6 @@
 # Does physics help predict NBA shots when data is scarce?
 
-*Draft proposal, updated December 26, 2026. Ziyad [LAST NAME], [SCHOOL], [GRADE]*
+*Draft proposal, updated December 26, 2026. Ziyad Ali, The Pingry School, Grade 11*
 
 
 **Question.** Do features based on projectile motion improve predictions of whether an NBA shot goes in, and does the benefit depend on how much training data the model has?

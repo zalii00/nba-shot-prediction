@@ -126,4 +126,4 @@ Add an entry each session: what you did, what you found, what confused you, and 
 **Next**
 - Finish the proposal (byline, check the parts Claude drafted), decide whether to make the repo public, and pick 5 to 8 professors by January 3.
 
-**Hours:** 
+**Hours:** 2
