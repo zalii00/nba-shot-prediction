@@ -45,12 +45,23 @@ What I learned:
 
 Physics can only help if it brings information distance doesn't.
 
-**Main next step: a physics model of the shooter, not the shot.** Estimate each player's typical error in launch speed and angle from their makes and misses. Individual players are where data is truly scarce: a rookie, or a player with few attempts from a spot.
+**Tested: a physics model of the shooter, not the shot** (notebook 05). Each player gets a typical launch-speed error, fit to their 2022-24 shots from 10 to 35 feet, and is scored on their 2024-25 shots. The standard to beat is a player adjustment in log-odds, shrunk toward the league average with its strength chosen on a validation season.
+
+| Past shots by the player | None | 1-99 | 100-299 | 300+ | All |
+|---|---|---|---|---|---|
+| League curve only | 0.6434 | 0.6473 | 0.6572 | 0.6668 | 0.6626 |
+| Raw player adjustment | 0.6434 | 0.6759 | 0.6559 | 0.6665 | 0.6639 |
+| Shrunk player adjustment | 0.6434 | **0.6457** | **0.6554** | **0.6662** | **0.6618** |
+| Physics shooter, shrunk | 0.6435 | 0.6463 | 0.6559 | **0.6662** | 0.6619 |
+
+Knowing the shooter helps, but only with shrinkage: without it, players with under 100 past shots get worse predictions than ignoring who's shooting. The physics shooter model ties the standard approach for players with 300+ past shots and is slightly worse for players with fewer (95% intervals for the gap stay above zero). So physics doesn't help most where data is scarce, at least in this form. Fit to the league, it does estimate something physical: a typical NBA shooter's launch speed is off by about 1.4%.
+
+**Main next step:** let a player's edge depend on shot type (catch-and-shoot vs. off the dribble, corner vs. above the break), and add an aim-angle error alongside the speed error.
 
 **Also planned:**
 
 1. **Physics that depends on more than distance:** the backboard (bank shots from the wings, none from the corners), release height from the shooter's height, and an "at the hoop" flag for tip-ins.
-2. **Fairer baselines:** regularized logistic regression, log distance (which ties physics now) and boosting forced to only go down. In a first check, regularized logistic regression scored slightly better than the average at 100 shots (0.6690 vs. 0.6698), but its penalty was chosen on the test season, so it needs a fairer check with error bars.
+2. **Fairer baselines:** regularized logistic regression, log distance (which ties physics now) and boosting forced to only go down. With its penalty chosen on a validation season (2023-24), regularized logistic regression reliably beats guessing the average even at 100 shots: a gain of about 0.0015 log loss (95% interval 0.0011 to 0.0019), winning in 80% of samples. Physics ties it.
 3. **Sensitivity checks:** higher arcs than the minimum-speed one. Release heights of 7 and 9 feet are already checked and don't change the pilot result.
 
 ## Measuring success
