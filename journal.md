@@ -127,3 +127,25 @@ Add an entry each session: what you did, what you found, what confused you, and 
 - Finish the proposal (byline, check the parts Claude drafted), decide whether to make the repo public, and pick 5 to 8 professors by January 3.
 
 **Hours:** 2
+
+## Sunday, December 27, 2026: Shooter model
+
+**Done (with help from Claude, who wrote most of the code and first drafts)**
+- Built a physics model of each shooter and compared it with standard player adjustments on 119,912 shots from 2024-25.
+- Rechecked regularized logistic regression, with its penalty chosen on 2023-24 instead of the test season.
+- Corrected three claims in notebook 05's write-up.
+
+**What I found**
+- The shrunk player adjustment was best overall (log loss 0.66184), just ahead of shrunk physics (0.66193) and the league curve (0.66257).
+- Physics ties for players with 300+ past shots and is slightly worse for those with 1-299.
+- Without shrinkage, players with 1-99 past shots get worse predictions than ignoring the shooter.
+- Regularized logistic regression beats guessing the average even at 100 training shots, by about 0.0015.
+
+**What surprised me**
+- I thought the physics model would really help where there's less data. Instead, it did slightly worse than the simple player adjustment for players with under 300 past shots, and only tied it for players with more.
+
+**Next**
+- Let a player's edge depend on shot type, and add an aim-angle error.
+- Pick 5 to 8 professors by January 3.
+
+**Hours:** 3
