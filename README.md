@@ -55,4 +55,4 @@ Run the notebooks in order. Notebook 02 saves the cleaned data that 03 and 04 us
 
 ## Data and credits
 
-NBA.com shot data, collected by [Dom Samangy](https://github.com/DomSamangy/NBA_Shots_04_25). I used Claude, an AI assistant, to help write code and draft text; the research questions, decisions and conclusions are mine to defend.
+NBA.com shot data, collected by [Dom Samangy](https://github.com/DomSamangy/NBA_Shots_04_25). I used Claude to help write code and draft text; the research questions, decisions and conclusions are mine to defend.
