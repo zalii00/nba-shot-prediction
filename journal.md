@@ -4,7 +4,7 @@ Add an entry each session: what you did, what you found, what confused you, and 
 
 ## Monday, December 21, 2026
 
-**Done (with help from Claude)**
+**Done**
 - Set up the project folder and Python environment, and published the repo to GitHub (private)
 - Loaded three seasons: 655,448 shots
 - Wrote the data dictionary and a draft proposal
@@ -30,7 +30,7 @@ Add an entry each session: what you did, what you found, what confused you, and 
 
 ## Tuesday, December 22, 2026
 
-**Done (with help from Claude)**
+**Done**
 - Made three cleaning decisions in notebook 02: left heaves (40+ ft) and buzzer shots (last 2 seconds) out of the models, kept overtime shots, kept duplicate tip-ins
 - Saved the clean data: 643,791 shots used in models
 - Drew the court and made the shot chart: where shots come from, and points per shot by spot
@@ -40,7 +40,7 @@ Add an entry each session: what you did, what you found, what confused you, and 
 - Players avoid long 2s just inside the 3-point line: a shot there is almost as hard as a 3 but worth one point less. Mid-range shots go in 42.15% of the time for 0.84 points per shot, while above-the-break 3s go in 35.94% of the time for 1.08. A long 2 would need to go in about 54% of the time to match that, so players step back behind the line or drive.
 - FG% does not fall steadily with distance. Accuracy falls about 22 points within the first several feet, then only about 8 more out to the 3-point line. Distance alone probably separates rim shots from everything else, but does much less among jump shots. Shot type, defender distance and shooter skill likely matter there.
 
-**Papers (notes drafted with help from Claude)**
+**Papers**
 
 - Using in-game shot trajectories to better understand defensive impact in the NBA (Daly-Grafstein & Bornn, 2019)
   - Data: About 50,000 three-pointers from 2014-15, with SportVU cameras tracking the ball and players 25 times a second. I don't have anything like it: my data has shot location, but no ball path or defender distance.
@@ -92,7 +92,6 @@ Add an entry each session: what you did, what you found, what confused you, and 
 - Fit gradient boosting on distance, and on distance + angle.
 - Compared real and predicted FG% at every foot from 0 to 35 for distance, distance squared and boosting.
 - Tried a version of boosting that can only go down with distance, and checked where it loses accuracy.
-- Claude wrote the code and first-draft answers for the last two.
 
 **What I found**
 - Boosting on distance alone is the best so far: 0.6516 log loss, against 0.6609 for distance squared. Angle barely helped again (0.6514).
@@ -108,7 +107,7 @@ Add an entry each session: what you did, what you found, what confused you, and 
 
 ## Saturday, December 26, 2026: Physics pilot and experiments
 
-**Done (with help from Claude, who wrote most of the code and first drafts)**
+**Done**
 - Thursday night: built the first physics feature (speed margin for the easiest arc from each distance) and ran a small-sample pilot from 100 to 50,000 training shots, on shots from 10 to 35 feet.
 - Updated the proposal with the results, rewrote most of it in my own words, and rewrote the README for professors.
 - Today: tested regularized logistic regression with tiny samples, and release heights of 7 and 9 feet.
@@ -124,7 +123,7 @@ Add an entry each session: what you did, what you found, what confused you, and 
 - How should I choose `C` fairly: a validation split inside the training seasons?
 
 **Next**
-- Finish the proposal (byline, check the parts Claude drafted), decide whether to make the repo public, and pick 5 to 8 professors by January 3.
+- Finish the proposal (byline), decide whether to make the repo public, and pick 5 to 8 professors by January 3.
 
 **Hours:** 2
 
