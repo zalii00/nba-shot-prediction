@@ -1,6 +1,6 @@
 # Does physics help predict NBA shots when data is scarce?
 
-*Draft proposal, updated December 26, 2026. Ziyad Ali, The Pingry School, Grade 11*
+*Draft proposal, updated January 2, 2027. Ziyad Ali, The Pingry School, Grade 11*
 
 
 **Question.** Do features based on projectile motion improve predictions of whether an NBA shot goes in, and does the benefit depend on how much training data the model has?
@@ -63,7 +63,7 @@ Knowing the shooter helps, but only with shrinkage: without it, players with und
 1. **Physics that depends on more than distance:** the backboard (bank shots from the wings, none from the corners), release height from the shooter's height, and an "at the hoop" flag for tip-ins.
 2. **Fairer baselines:** regularized logistic regression, log distance (which ties physics now) and boosting forced to only go down. With its penalty chosen on a validation season (2023-24), regularized logistic regression reliably beats guessing the average even at 100 shots: a gain of about 0.0015 log loss (95% interval 0.0011 to 0.0019), winning in 80% of samples. Physics ties it.
 3. **Sensitivity checks:** higher arcs than the minimum-speed one. Release heights of 7 and 9 feet are already checked and don't change the pilot result.
-4. **Players and team matchups:** fit the model to specific players, and test whether opponent defense matters. The data names both teams, so each shot's opponent is known. In physics terms, a strong defense could raise a shooter's launch-speed error, and opponent effects will need shrinkage just like player effects.
+4. **Players and team matchups** (notebook 06). Each shot's opponent is recovered from the shooter's team and the home/away teams. On all 215,599 test shots, league boosting scores 0.65157 log loss and a shrunk player adjustment scores 0.65046. Letting that player adjustment change by shot type (rim, short 2, mid-range, corner 3, above-break 3), with the type effect shrunk toward the player's overall effect, scores 0.64987. Without shrinkage it scores 0.65831, worse than ignoring the shooter. Team defense carries over from year to year, but after shrinkage it moves opponent FG% by only about 1 point (standard deviation). Defense alone barely changes log loss (0.65148; the 95% interval for the gain includes zero). The combination of shot type and defense is best here, at 0.64975 log loss and 0.22923 Brier, a gain of 0.00071 over the shrunk player baseline. A physics version that lets a tougher defense raise launch-speed error, tested on 10-35 foot shots, ties the physics shooter model (0.66190 against 0.66193) and still trails the shrunk player adjustment (0.66184).
 
 ## Measuring success
 
