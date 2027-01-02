@@ -166,4 +166,4 @@ Add an entry each session: what you did, what you found, what confused you, and 
 - Fill in my notes in notebook 06.
 - Double-check the team-defense ranking, especially teams that look milder or harsher than I expected.
 
-**Hours:**
+**Hours:** 4
