@@ -63,6 +63,7 @@ Knowing the shooter helps, but only with shrinkage: without it, players with und
 1. **Physics that depends on more than distance:** the backboard (bank shots from the wings, none from the corners), release height from the shooter's height, and an "at the hoop" flag for tip-ins.
 2. **Fairer baselines:** regularized logistic regression, log distance (which ties physics now) and boosting forced to only go down. With its penalty chosen on a validation season (2023-24), regularized logistic regression reliably beats guessing the average even at 100 shots: a gain of about 0.0015 log loss (95% interval 0.0011 to 0.0019), winning in 80% of samples. Physics ties it.
 3. **Sensitivity checks:** higher arcs than the minimum-speed one. Release heights of 7 and 9 feet are already checked and don't change the pilot result.
+4. **Players and team matchups:** fit the model to specific players, and test whether opponent defense matters. The data names both teams, so each shot's opponent is known. In physics terms, a strong defense could raise a shooter's launch-speed error, and opponent effects will need shrinkage just like player effects.
 
 ## Measuring success
 
