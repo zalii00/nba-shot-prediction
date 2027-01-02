@@ -148,3 +148,22 @@ Add an entry each session: what you did, what you found, what confused you, and 
 - Pick 5 to 8 professors by January 3.
 
 **Hours:** 3
+
+## Saturday, January 2, 2027: Players and team matchups
+
+**Done**
+- Built notebook 06: shot-type player adjustments, team defense, the combination, and a physics defense check.
+- Recovered each shot's opponent from the shooter's team and the home/away teams. The data has no opponent column.
+- Chose shrinkage on 2023-24, then scored 2024-25. Compared against notebook 05's shrunk player adjustment, re-run on all distances, and against gradient boosting on distance.
+
+**What I found**
+- Shrunk shot-type adjustments beat one player adjustment: 0.64987 log loss against 0.65046. Without shrinkage, shot type scores 0.65831.
+- Team defense is real and carries over, but small: about 1 point of FG% after shrinkage. Defense alone does not clearly beat the league curve.
+- Best model in the notebook: shot type plus defense, 0.64975 log loss and 0.22923 Brier.
+- Physics defense on 10-35 foot shots ties the physics shooter model and does not beat the shrunk player adjustment.
+
+**Next**
+- Fill in my notes in notebook 06.
+- Double-check the team-defense ranking, especially teams that look milder or harsher than I expected.
+
+**Hours:** 4
